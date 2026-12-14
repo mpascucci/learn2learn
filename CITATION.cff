@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Learn2Learn"
+type: software
+abstract: >-
+  Learn2Learn is an installable local and offline application designed to visualize the process of forgetting,
+  to help students and learners feel the need of practicing to improve their knowledge. By tracing the practice
+  activities it also helps prioritizing tasks and following a practicing routine.
+authors:
+  - family-names: Pascucci
+    given-names: Marco
+    orcid: "https://orcid.org/0000-0002-3150-256X"
+version: 1.0.0
+license: PolyForm-Noncommercial-1.0.0
+repository-code: "https://github.com/mpascucci/learn2learn"
+url: "https://mpascucci.github.io/learn2learn/app/"
+keywords:
+  - forgetting curve
+  - spaced practice
+  - practice tracker
+  - learning
+  - progressive web app
