@@ -1,0 +1,45 @@
+/* Footer: a single centred line of small items, separated by "·". Each item is a <span> directly in .foot, with
+   its button or link inside (so the separator never sits inside a filled or bordered button); an item hidden
+   with display:none takes its separator with it. The language picker is always first.
+   Items that go away on small screens: .f-link (≤600 px), .credits-link (<350 px); labels become icons
+   (.theme-label hidden ≤600 px), and the optional .f-coffee link shortens to "☕ coffee?" while the Install button
+   shows. The Install button is hidden in the installed app (display-mode: standalone). */
+.foot {
+  flex: none;
+  padding: 6px max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: var(--bar);
+  border-top: 1px solid var(--edge);
+  color: var(--muted);
+  font-size: .75rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.foot > * + *::before { content: "·"; margin: 0 .45em; text-decoration: none; display: inline-block; }
+.foot a { color: inherit; text-decoration: underline; }
+.foot a:hover { color: var(--text); }
+.foot svg { vertical-align: -.125em; }
+
+/* Language picker: a globe and the language code; a transparent native <select> on top opens the menu of the
+   full language names (in their own language). Inline, so the separators share one baseline. */
+.lang-pick { position: relative; display: inline; cursor: pointer; }
+.lang-pick svg { margin-right: .25em; }
+.lang-pick:hover { color: var(--text); }
+.lang-pick select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font: inherit; }
+.lang-pick:has(select:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+@media (max-width: 600px) {
+  .f-link { display: none; }
+  .theme-label { display: none; }
+}
+@media (max-width: 349px) { .credits-link { display: none; } }
+
+/* Optional "Buy me a coffee" link (.f-coffee): always visible; on small screens, while the Install button shows,
+   "☕ Buy me a coffee" becomes "☕ coffee?". */
+.cof-short { display: none; }
+@media (max-width: 600px) {
+  @media not (display-mode: standalone) {
+    .foot:has(.install-item:not([hidden])) .cof-long { display: none; }
+    .foot:has(.install-item:not([hidden])) .cof-short { display: inline; }
+  }
+}

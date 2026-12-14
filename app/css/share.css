@@ -1,0 +1,18 @@
+/* Footer Share button: outlined, no underline */
+#shareBtn { text-decoration: none; border: 1px solid currentColor; padding: 0 .5rem; border-radius: 4px; }
+#shareBtn:hover { border-color: var(--text); }
+#shareBtn .share-ico { vertical-align: -.125em; margin-left: .3em; }
+
+/* Dialog: QR code, Copy link, Share */
+.share-body { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.share-body h2 { margin: 0; }
+.share-body img { width: min(220px, 70vw); height: auto; aspect-ratio: 1; border-radius: 8px; image-rendering: pixelated; background: #fff; }
+#shareCopy, #shareNative { align-self: stretch; }
+#shareCopy.done { color: var(--ok); border-color: var(--ok); }
+#shareNative { border: 0; background: var(--accent); color: var(--bg); }
+
+/* Small screens: the icon alone, to keep the footer on one line. */
+@media (max-width: 600px) {
+  #shareBtn span { display: none; }
+  #shareBtn .share-ico { margin-left: 0; }
+}

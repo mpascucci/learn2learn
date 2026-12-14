@@ -1,0 +1,29 @@
+/* Install button: filled (inverted colours) so it stands out in the footer, without changing its height. */
+#installBtn { text-decoration: none; background: var(--muted); color: var(--bar); padding: 0 .5rem; border-radius: 4px; }
+#installBtn:hover { background: var(--text); color: var(--bar); }
+@media (display-mode: standalone) { .install-item { display: none; } }
+
+/* On load: slide in from the right, a quick wiggle, then a pulse ring for 5 s (4 × 1.25 s). All finite: never an
+   infinite animation (see base.css). */
+@keyframes install-slide { from { opacity: 0; transform: translateX(4rem); } to { opacity: 1; transform: none; } }
+@keyframes install-wiggle {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(7deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(3deg); }
+}
+@keyframes install-pulse {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 75%, transparent); }
+  to   { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+#installBtn {
+  display: inline-block;
+  animation: install-slide .4s ease-out .3s both, install-wiggle .6s ease-in-out .7s, install-pulse 1.25s ease-out 1.3s 4;
+}
+@media (prefers-reduced-motion: reduce) { #installBtn { animation: none; } }
+
+/* iOS steps dialog */
+.install-body ol { margin: 0; padding-left: 1.4em; line-height: 1.5; }
+.install-body li + li { margin-top: 8px; }
+.ios-share { vertical-align: -.25em; color: var(--link); }

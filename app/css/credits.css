@@ -1,0 +1,9 @@
+#creditsDialog { width: min(92vw, 560px); }
+.credits-body { line-height: 1.5; font-size: .9rem; }
+.credits-body h2 { margin: 0 0 10px; font-size: 1.15rem; }
+.credits-body h3 { margin: 16px 0 6px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.credits-body p { margin: 0 0 10px; }
+.credits-body ul { margin: 0 0 10px; padding-left: 20px; }
+.credits-body a { overflow-wrap: anywhere; }
+.credits-body code { font-size: .85em; background: var(--code); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.credits-body:focus-visible { outline-offset: -2px; }

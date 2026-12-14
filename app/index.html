@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef0f2">
+  <title>learn2learn</title>
+  <meta name="description" content="Keep track of your practice">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="learn2learn">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/learn2learn.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/install.css">
+  <link rel="stylesheet" href="css/share.css">
+  <link rel="stylesheet" href="css/credits.css">
+</head>
+<body>
+  <div class="page">
+    <main class="main" id="main">
+      <header class="head">
+        <h1>Learn 2 Learn</h1>
+        <button type="button" id="info" aria-label="Info" data-i18n-attr="aria-label:about title:about" title="Info"><svg viewBox="0 0 24 24" width="1.3em" height="1.3em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
+        <div class="head-actions">
+          <button type="button" class="l2l-btn" id="areas" aria-label="Areas" data-i18n-attr="aria-label:l2l.areas title:l2l.areas" title="Areas"><svg viewBox="0 0 24 24" width="1.3em" height="1.3em" aria-hidden="true"><circle cx="6" cy="6" r="5" style="fill:var(--l2l-d1)"/><circle cx="18" cy="6" r="5" style="fill:var(--l2l-d3)"/><circle cx="6" cy="18" r="5" style="fill:var(--l2l-d4)"/><circle cx="18" cy="18" r="5" style="fill:var(--l2l-d6)"/></svg> <span class="head-label" data-i18n="l2l.areas">Areas</span></button>
+          <button type="button" class="l2l-btn" id="settings" aria-label="Settings" data-i18n-attr="aria-label:l2l.settings title:l2l.settings" title="Settings"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> <span class="head-label" data-i18n="l2l.settings">Settings</span></button>
+        </div>
+      </header>
+      <p class="toolbar"><label class="head-label" for="area" data-i18n="l2l.area">Area</label> <select class="l2l-btn" id="area" aria-label="Area" data-i18n-attr="aria-label:l2l.area title:l2l.area"></select> <button type="button" class="l2l-btn" id="add" data-i18n="addNew">+ New activity</button></p>
+      <div id="cards"></div>
+    </main>
+
+    <!-- Footer: one line. Every item is a <span> directly in .foot (buttons and links go inside it); CSS draws the
+         "·" separators between visible items. The language picker is always first, Install always last. -->
+    <footer class="foot">
+      <span class="lang-pick"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.7 5.7 3.7 9s-1.2 6.3-3.7 9c-2.5-2.7-3.7-5.7-3.7-9S9.5 5.7 12 3z"/></svg><span class="lang-code" id="langCode" aria-hidden="true">EN</span><select id="langSel" aria-label="Language" data-i18n-attr="aria-label:language"></select></span>
+      <span class="share-item"><button type="button" class="linklike" id="shareBtn" aria-haspopup="dialog" aria-label="Share" data-i18n-attr="aria-label:share title:share" title="Share"><span data-i18n="share">Share</span><svg class="share-ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></span>
+      <span class="credits-link"><button type="button" class="linklike" id="creditsBtn" aria-haspopup="dialog" data-i18n="credits">Credits</button></span>
+      <span class="f-coffee"><a href="https://buymeacoffee.com/mpascucci" target="_blank" rel="noopener">&#9749; <span class="cof-long" data-i18n="coffeeLong">Buy me a coffee</span><span class="cof-short" data-i18n="coffeeShort">coffee?</span></a></span>
+      <span class="install-item"><button type="button" class="linklike" id="installBtn">&#10515; <span data-i18n="install">Install</span></button></span>
+    </footer>
+  </div>
+
+  <dialog class="dlg" id="infoDialog" aria-labelledby="infoAppTitle">
+    <div class="dlg-body info-body">
+      <h2 id="infoAppTitle">Learn2Learn</h2>
+      <p data-i18n="aboutApp">Learn2Learn is an installable local and offline application designed to visualize the process of forgetting, to help students/learners feel the need of practicing to improve their knowledge. By tracing the practice activities it also helps prioritizing tasks and follow a practicing routine.</p>
+      <h3 data-i18n="aboutTitle">Memory model</h3>
+      <p data-i18n="aboutText">Each bar shows how fresh your memory of an activity is. It fades along the forgetting curve. Practice refills it. After the first day of practice, a full bar drops to 37% in 24 hours. Each further day of practice slows the fading.</p>
+      <p><a href="https://en.wikipedia.org/wiki/Forgetting_curve" target="_blank" rel="noopener" data-i18n="aboutLink">Forgetting curve on Wikipedia</a></p>
+      <h3 data-i18n="shareAreaTitle">Share an area</h3>
+      <p data-i18n="shareAreaText">Open Areas and press the chain button beside an area to copy its link. Whoever opens the link gets the area and its activities, without your history. For example, a teacher can prepare a study area with activities for the students.</p>
+    </div>
+    <button type="button" class="dlg-btn dlg-close" id="infoClose" data-i18n="close">Close</button>
+  </dialog>
+
+  <dialog class="dlg" id="creditsDialog" aria-labelledby="creditsTitle">
+    <div class="dlg-body credits-body" id="creditsBody" tabindex="0" data-i18n="loading">Loading…</div>
+    <button type="button" class="dlg-btn dlg-close" id="creditsClose" data-i18n="close">Close</button>
+  </dialog>
+
+  <dialog class="dlg" id="shareDialog" aria-labelledby="shareTitle">
+    <div class="dlg-body share-body">
+      <h2 id="shareTitle" data-i18n="shareTitle">Share learn2learn</h2>
+      <img id="shareQr" src="share-qr.svg" alt="" width="220" height="220">
+      <button type="button" class="dlg-btn" id="shareCopy"><span data-i18n="copyLink">Copy link</span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+      <button type="button" class="dlg-btn" id="shareNative" hidden><span data-i18n="share">Share</span></button>
+    </div>
+    <button type="button" class="dlg-btn dlg-close" id="shareClose" data-i18n="close">Close</button>
+  </dialog>
+
+  <dialog class="dlg" id="installDialog" aria-labelledby="installTitle">
+    <div class="dlg-body install-body">
+      <h2 id="installTitle" data-i18n="installTitle">Install learn2learn</h2>
+      <ol>
+        <li><span data-i18n="installIos1">Tap the Share button</span> <svg class="ios-share" viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 14V3M8 6.5 12 3l4 3.5"/></svg></li>
+        <li data-i18n="installIos2">Tap “Show more”</li>
+        <li data-i18n="installIos3">Tap “Add to Home Screen”</li>
+      </ol>
+    </div>
+    <button type="button" class="dlg-btn dlg-close" id="installClose" data-i18n="close">Close</button>
+  </dialog>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="strings.js" defer></script>
+  <script src="install.strings.js" defer></script>
+  <script src="share.strings.js" defer></script>
+  <script src="credits.strings.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/footer.js" defer></script>
+  <script src="js/merge.js" defer></script>
+  <script src="js/learn2learn.js" defer></script>
+  <script src="js/install.js" defer></script>
+  <script src="js/share.js" defer></script>
+  <script src="js/credits.js" defer></script>
+  <script src="js/link.js" defer></script>
+  <script src="js/files.js" defer></script>
+  <script src="js/sw-register.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

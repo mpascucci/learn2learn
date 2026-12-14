@@ -1,0 +1,33 @@
+/* Page layout: title and buttons, the cards scrolling, everything practised in a drawer over them, then the footer. */
+.page { height: 100dvh; }
+.main { display: flex; flex-direction: column; min-height: 0; width: min(100%, 452px); }
+.head { display: flex; align-items: center; gap: 2px; }
+.head h1 { margin: 0; font-size: 1.2rem; white-space: nowrap; }
+.head-actions { display: flex; gap: 8px; margin-left: auto; }
+#info { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+#info:hover { color: var(--text); }
+.head .l2l-btn { white-space: nowrap; }
+/* A phone's width has no room for the labels beside the title: the icons alone. */
+@media (max-width: 699px), (max-height: 499px) {   /* a phone, on its side too: what the columns below leave out */
+  .head-label { display: none; }
+  .head-actions .l2l-btn { display: grid; place-items: center; min-width: 44px; padding: 0; }
+  .head .l2l-btn svg { margin: 0; }
+}
+.info-body p { margin: 0 0 8px; }
+.info-body h3 { margin: 16px 0 8px; font-size: 1rem; }
+.toolbar { display: flex; align-items: center; gap: 8px; margin: 14px 0; }
+.head .l2l-btn, .toolbar .l2l-btn { min-height: 44px; }
+.toolbar select { flex: 1; min-width: 0; padding: 0 10px; text-overflow: ellipsis; }
+.head .l2l-btn svg { vertical-align: -.2em; margin-right: .15em; }
+#cards { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; overflow: hidden; }   /* holds the drawer */
+.l2l-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+.main { padding-bottom: 0; }   /* the drawer comes out of the footer's edge */
+
+/* Tablets and desktops (a phone, on its side too, keeps the single column): the cards in up to four columns. */
+@media (min-width: 700px) and (min-height: 500px) {
+  .main { width: min(100%, 1240px); }
+  /* as many columns of 260px or more as fit, never more than four: each is at least a quarter of the row */
+  .l2l-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(260px, (100% - 24px) / 4), 1fr)); align-items: start; }
+  .l2l-card { min-width: 0; }   /* a calendar drawn for a wider card does not widen the column */
+  .l2l-drawer { max-width: 800px; margin-inline: auto; }   /* about a year of calendar */
+}

@@ -1,0 +1,72 @@
+/* Colour tokens: every colour of the app is a variable here, so a second theme only redefines them
+   (module theme adds a :root[data-theme="light"] block). Pick the real palette with the frontend-design skill. */
+:root {
+  --bg: #eef0f2;        /* page background (also the theme-color of the browser chrome) */
+  --bar: #fff;          /* footer and bars */
+  --surface: #fff;      /* dialogs, cards */
+  --surface-2: #eef0f2; /* buttons inside surfaces */
+  --line: #c3c8ce;
+  --edge: #c3c8ce;      /* bar borders */
+  --text: #1b1e22;
+  --muted: #5d646c;
+  --accent: #2462c4;
+  --link: #2462c4;
+  --focus: #2462c4;
+  --ok: #1d8742;
+  --warn: #b3261e;
+  --shadow: #0003;
+  --backdrop: rgba(0, 0, 0, .65);
+  --code: #0000000f;
+  --tab-active: #fff;   /* card background (css/learn2learn.css) */
+  --native-fg: #fff;    /* text on --focus */
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;   /* no double-tap zoom delay */
+}
+[hidden] { display: none !important; }
+
+/* Full-height column: content scrolls, the footer stays at the bottom. Safe areas for notches and home bars
+   (needs viewport-fit=cover in the viewport meta). */
+.page { min-height: 100dvh; display: flex; flex-direction: column; }
+.main {
+  flex: 1 1 auto;
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left));
+}
+
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+/* A button that looks like a footer link */
+.linklike { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.linklike:hover { color: var(--text); }
+
+/* Dialogs (share, credits, install…): <dialog class="dlg"> with a .dlg-body and a .dlg-btn.dlg-close */
+.dlg {
+  width: min(92vw, 420px); max-height: min(86dvh, 640px);
+  padding: 0; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 60px var(--shadow);
+  overflow: hidden;
+}
+.dlg[open] { display: flex; flex-direction: column; }
+.dlg::backdrop { background: var(--backdrop); }
+.dlg-body { flex: 1 1 auto; overflow-y: auto; padding: 18px 20px 6px; }
+.dlg-body h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.dlg-btn {
+  display: flex; align-items: center; justify-content: center; gap: .4em; min-height: 40px;
+  border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+  font: 600 .95rem system-ui, sans-serif; cursor: pointer;
+}
+.dlg-close { flex: none; margin: 8px 20px 16px; }
+
+/* Never run an infinite CSS animation while audio or video plays: in the installed Safari app on macOS a
+   looping animation caused audible clicks at its period. Keep animations finite (see the install button). */
