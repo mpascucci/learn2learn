@@ -4,11 +4,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25200690.svg)](https://doi.org/10.5281/zenodo.25200690)
 
-Learn2Learn ist eine installierbare, lokale Offline-Anwendung, die den Prozess des Vergessens sichtbar macht, damit Lernende das Bedürfnis spüren, zu üben und ihr Wissen zu verbessern. Indem sie die Übungen festhält, hilft sie auch, Aufgaben zu priorisieren und eine Übungsroutine einzuhalten.
+*Learn2Learn* ist eine installierbare, lokale Offline-Anwendung, die den Prozess des Vergessens sichtbar macht, damit Lernende das Bedürfnis spüren, zu üben und ihr Wissen zu verbessern. Indem sie die Übungen festhält, hilft sie auch, Aufgaben zu priorisieren und eine Übungsroutine einzuhalten.
 
 <p align="center"><a href="https://mpascucci.github.io/learn2learn/app/"><img src="https://img.shields.io/badge/APP_%C3%96FFNEN-1f6feb?style=for-the-badge" alt="App öffnen" height="40"></a></p>
 
 <p align="center">
+  <a href="social-preview.png"><img src="social-preview.png" alt="Learn2Learn: sieh, was du vergisst, und übe es" width="412"></a>
+  &nbsp;&nbsp;
   <a href="screenshots/phone.png"><img src="screenshots/phone.png" alt="Learn2Learn auf dem Handy" width="95"></a>
 </p>
 
@@ -16,12 +18,12 @@ Learn2Learn ist eine installierbare, lokale Offline-Anwendung, die den Prozess d
 
 Jeder Balken zeigt, wie frisch die Erinnerung an eine Aktivität ist. Er sinkt entlang der Vergessenskurve. Übung füllt ihn auf. Nach dem ersten Übungstag sinkt ein voller Balken in 24 Stunden auf 37 %. Jeder weitere Übungstag verlangsamt das Sinken.
 
+[Vergessenskurve auf Wikipedia (Englisch)](https://en.wikipedia.org/wiki/Forgetting_curve)
+
 <p align="center">
   <img src="../docs/forgetting-curve.svg" alt="Die Vergessenskurve: Wiederholungen flachen sie ab" width="360"><br>
-  <sub>Diagramm (Englisch): <a href="https://commons.wikimedia.org/wiki/File:ForgettingCurve.svg">Wikimedia Commons</a>, gemeinfrei</sub>
+  <sub>Diagramm (Englisch): <a href="https://commons.wikimedia.org/wiki/File:ForgettingCurve.svg">Wikimedia Commons</a></sub>
 </p>
-
-[Vergessenskurve auf Wikipedia (Englisch)](https://en.wikipedia.org/wiki/Forgetting_curve)
 
 ## Einen Bereich teilen
 

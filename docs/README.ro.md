@@ -4,11 +4,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25200690.svg)](https://doi.org/10.5281/zenodo.25200690)
 
-Learn2Learn este o aplicație instalabilă, locală și offline, creată pentru a vizualiza procesul uitării și pentru a-i ajuta pe cei care învață să simtă nevoia de a exersa pentru a-și îmbunătăți cunoștințele. Ținând evidența activităților de exersare, ajută și la prioritizarea sarcinilor și la urmarea unei rutine de exersare.
+*Learn2Learn* este o aplicație instalabilă, locală și offline, creată pentru a vizualiza procesul uitării și pentru a-i ajuta pe cei care învață să simtă nevoia de a exersa pentru a-și îmbunătăți cunoștințele. Ținând evidența activităților de exersare, ajută și la prioritizarea sarcinilor și la urmarea unei rutine de exersare.
 
 <p align="center"><a href="https://mpascucci.github.io/learn2learn/app/"><img src="https://img.shields.io/badge/DESCHIDE_APLICA%C8%9AIA-1f6feb?style=for-the-badge" alt="Deschide aplicația" height="40"></a></p>
 
 <p align="center">
+  <a href="social-preview.png"><img src="social-preview.png" alt="Learn2Learn: vezi ce uiți, exersează" width="412"></a>
+  &nbsp;&nbsp;
   <a href="screenshots/phone.png"><img src="screenshots/phone.png" alt="Learn2Learn pe telefon" width="95"></a>
 </p>
 
@@ -16,12 +18,12 @@ Learn2Learn este o aplicație instalabilă, locală și offline, creată pentru 
 
 Fiecare bară arată cât de proaspătă este amintirea unei activități. Scade după curba uitării. Exersarea o reumple. După prima zi de exersare, o bară plină scade la 37% în 24 de ore. Fiecare zi de exersare în plus încetinește scăderea.
 
+[Curba uitării pe Wikipedia (în engleză)](https://en.wikipedia.org/wiki/Forgetting_curve)
+
 <p align="center">
   <img src="../docs/forgetting-curve.svg" alt="Curba uitării: repetările o aplatizează" width="360"><br>
-  <sub>Grafic (în engleză): <a href="https://commons.wikimedia.org/wiki/File:ForgettingCurve.svg">Wikimedia Commons</a>, domeniu public</sub>
+  <sub>Grafic (în engleză): <a href="https://commons.wikimedia.org/wiki/File:ForgettingCurve.svg">Wikimedia Commons</a></sub>
 </p>
-
-[Curba uitării pe Wikipedia (în engleză)](https://en.wikipedia.org/wiki/Forgetting_curve)
 
 ## Partajarea unui domeniu
 

@@ -4,11 +4,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25200690.svg)](https://doi.org/10.5281/zenodo.25200690)
 
-Learn2Learn est une application installable, locale et hors ligne, conçue pour visualiser le processus de l’oubli et aider les élèves à sentir le besoin de pratiquer pour améliorer leurs connaissances. En suivant les activités pratiquées, elle aide aussi à hiérarchiser les tâches et à tenir une routine d’entraînement.
+*Learn2Learn* est une application installable, locale et hors ligne, conçue pour visualiser le processus de l’oubli et aider les élèves à sentir le besoin de pratiquer pour améliorer leurs connaissances. En suivant les activités pratiquées, elle aide aussi à hiérarchiser les tâches et à tenir une routine d’entraînement.
 
 <p align="center"><a href="https://mpascucci.github.io/learn2learn/app/"><img src="https://img.shields.io/badge/OUVRIR_L%E2%80%99APP-1f6feb?style=for-the-badge" alt="Ouvrir l’app" height="40"></a></p>
 
 <p align="center">
+  <a href="social-preview.png"><img src="social-preview.png" alt="Learn2Learn : voyez ce que vous oubliez, pratiquez-le" width="412"></a>
+  &nbsp;&nbsp;
   <a href="screenshots/phone.png"><img src="screenshots/phone.png" alt="Learn2Learn sur téléphone" width="95"></a>
 </p>
 
@@ -16,12 +18,12 @@ Learn2Learn est une application installable, locale et hors ligne, conçue pour 
 
 Chaque barre montre la fraîcheur du souvenir d’une activité. Elle baisse selon la courbe de l’oubli. La pratique la remplit. Après le premier jour de pratique, une barre pleine tombe à 37 % en 24 heures. Chaque autre jour de pratique ralentit la baisse.
 
+[La courbe de l’oubli sur Wikipédia (en anglais)](https://en.wikipedia.org/wiki/Forgetting_curve)
+
 <p align="center">
   <img src="../docs/forgetting-curve.svg" alt="La courbe de l’oubli : les répétitions l’aplatissent" width="360"><br>
-  <sub>Graphique (en anglais) : <a href="https://commons.wikimedia.org/wiki/File:ForgettingCurve.svg">Wikimedia Commons</a>, domaine public</sub>
+  <sub>Graphique (en anglais) : <a href="https://commons.wikimedia.org/wiki/File:ForgettingCurve.svg">Wikimedia Commons</a></sub>
 </p>
-
-[La courbe de l’oubli sur Wikipédia (en anglais)](https://en.wikipedia.org/wiki/Forgetting_curve)
 
 ## Partager un domaine
 

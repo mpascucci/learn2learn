@@ -4,11 +4,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25200690.svg)](https://doi.org/10.5281/zenodo.25200690)
 
-Learn2Learn é um aplicativo instalável, local e offline, criado para visualizar o processo do esquecimento e ajudar estudantes a sentir a necessidade de praticar para melhorar seus conhecimentos. Ao registrar as atividades de prática, ele também ajuda a priorizar tarefas e a seguir uma rotina de prática.
+*Learn2Learn* é um aplicativo instalável, local e offline, criado para visualizar o processo do esquecimento e ajudar estudantes a sentir a necessidade de praticar para melhorar seus conhecimentos. Ao registrar as atividades de prática, ele também ajuda a priorizar tarefas e a seguir uma rotina de prática.
 
 <p align="center"><a href="https://mpascucci.github.io/learn2learn/app/"><img src="https://img.shields.io/badge/ABRIR_O_APP-1f6feb?style=for-the-badge" alt="Abrir o app" height="40"></a></p>
 
 <p align="center">
+  <a href="social-preview.png"><img src="social-preview.png" alt="Learn2Learn: veja o que você está esquecendo, pratique" width="412"></a>
+  &nbsp;&nbsp;
   <a href="screenshots/phone.png"><img src="screenshots/phone.png" alt="Learn2Learn no celular" width="95"></a>
 </p>
 
@@ -16,12 +18,12 @@ Learn2Learn é um aplicativo instalável, local e offline, criado para visualiza
 
 Cada barra mostra o quão fresca está a memória de uma atividade. Ela diminui seguindo a curva do esquecimento. A prática a recarrega. Depois do primeiro dia de prática, uma barra cheia cai para 37% em 24 horas. Cada novo dia de prática desacelera a queda.
 
+[Curva do esquecimento na Wikipédia (em inglês)](https://en.wikipedia.org/wiki/Forgetting_curve)
+
 <p align="center">
   <img src="../docs/forgetting-curve.svg" alt="A curva do esquecimento: as repetições a achatam" width="360"><br>
-  <sub>Gráfico (em inglês): <a href="https://commons.wikimedia.org/wiki/File:ForgettingCurve.svg">Wikimedia Commons</a>, domínio público</sub>
+  <sub>Gráfico (em inglês): <a href="https://commons.wikimedia.org/wiki/File:ForgettingCurve.svg">Wikimedia Commons</a></sub>
 </p>
-
-[Curva do esquecimento na Wikipédia (em inglês)](https://en.wikipedia.org/wiki/Forgetting_curve)
 
 ## Compartilhar uma área
 
