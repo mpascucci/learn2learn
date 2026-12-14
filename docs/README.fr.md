@@ -2,6 +2,8 @@
 
 [English](../README.md) · [Italiano](README.it.md) · **Français** · [Español](README.es.md) · [Deutsch](README.de.md) · [Português](README.pt.md)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25200690.svg)](https://doi.org/10.5281/zenodo.25200690)
+
 Learn2Learn est une application installable, locale et hors ligne, conçue pour visualiser le processus de l’oubli et aider les élèves à sentir le besoin de pratiquer pour améliorer leurs connaissances. En suivant les activités pratiquées, elle aide aussi à hiérarchiser les tâches et à tenir une routine d’entraînement.
 
 <p align="center"><a href="https://mpascucci.github.io/learn2learn/app/"><img src="https://img.shields.io/badge/OUVRIR_L%E2%80%99APP-1f6feb?style=for-the-badge" alt="Ouvrir l’app" height="40"></a></p>
