@@ -9,6 +9,8 @@
 <p align="center"><a href="https://mpascucci.github.io/learn2learn/app/"><img src="https://img.shields.io/badge/OPEN_THE_APP-1f6feb?style=for-the-badge" alt="Open the app" height="40"></a></p>
 
 <p align="center">
+  <a href="docs/social-preview.png"><img src="docs/social-preview.png" alt="Learn2Learn: see what you are forgetting, practice it" width="412"></a>
+  &nbsp;&nbsp;
   <a href="docs/screenshots/phone.png"><img src="docs/screenshots/phone.png" alt="Learn2Learn on a phone" width="95"></a>
 </p>
 
