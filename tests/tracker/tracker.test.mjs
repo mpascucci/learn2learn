@@ -116,7 +116,7 @@ test('saved history is read back, and a removed activity is gone', () => {
 test('data saved before the history was kept is completed', () => {
   const { clock } = setup();
   const old = { a: { level: 0.5, at: clock.t, day: '2030-1-10', ms: 5 * MIN, days: 1 } };
-  const { core, card } = setup(memoryStorage({ 'learn2learn:items': JSON.stringify(old) }));
+  const { core, card } = setup(memoryStorage({ 'l2l-app:items': JSON.stringify(old) }));
   assert.equal(card('a').total, 5 * MIN);
   assert.equal(core.history('a', 1)[0].ms, 5 * MIN);
   close(core.history('a', 1)[0].level, 0.5);
@@ -124,7 +124,7 @@ test('data saved before the history was kept is completed', () => {
 
 test('corrupted or refused storage does not stop the tracker', () => {
   const broken = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('quota'); } };
-  for (const storage of [broken, memoryStorage({ 'learn2learn:items': '{oops' }), null]) {
+  for (const storage of [broken, memoryStorage({ 'l2l-app:items': '{oops' }), null]) {
     const core = create({ storage });
     assert.ok(core.addManual('x'));
     assert.equal(core.list().length, 1);

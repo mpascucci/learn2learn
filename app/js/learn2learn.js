@@ -26,11 +26,11 @@
 //   Option `settingsExtra()`: an element shown in Settings
 // In node: require('./learn2learn.js').create({ now, storage }) for a core with its own clock and storage.
 (function (root) {
-  const KEY = 'learn2learn:items';
-  const SETTINGS = 'learn2learn:settings';
-  const AREAS = 'learn2learn:areas';
-  const DELETED = 'learn2learn:deleted';
-  const DEVICE = 'learn2learn:device';
+  const KEY = 'l2l-app:items';
+  const SETTINGS = 'l2l-app:settings';
+  const AREAS = 'l2l-app:areas';
+  const DELETED = 'l2l-app:deleted';
+  const DEVICE = 'l2l-app:device';
   const MIN_SESSION = 60e3;     // a session counts once it lasts this long (then all of it)
   const RESUME = 60e3;          // started again this soon after a stop: the same session
   const MAX_GAP = 90e3;         // longer without a call (device asleep, page frozen): that time is not practice
