@@ -18,8 +18,8 @@
 // `t` is a global: avoid local variables named `t` where a translation is needed.
 // Adding a language: add it to LANGS and NAMES, and a block to every strings file.
 (() => {
-  const LANGS = ['en', 'it', 'fr', 'es', 'de', 'pt'];   // English first: it is the source language (the HTML)
-  const NAMES = { en: 'English', it: 'Italiano', fr: 'Français', es: 'Español', de: 'Deutsch', pt: 'Português' };   // for the picker
+  const LANGS = ['en', 'it', 'fr', 'es', 'de', 'pt', 'ro'];   // English first: it is the source language (the HTML)
+  const NAMES = { en: 'English', it: 'Italiano', fr: 'Français', es: 'Español', de: 'Deutsch', pt: 'Português', ro: 'Română' };   // for the picker
   const KEY = 'learn2learn:lang';
   const dict = Object.fromEntries(LANGS.map((l) => [l, {}]));
   const handlers = [];

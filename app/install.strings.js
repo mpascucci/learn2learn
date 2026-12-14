@@ -58,4 +58,14 @@ I18N.add({
     installSafari: 'Para instalar: Arquivo → Adicionar ao Dock.',
     installOther: 'Para instalar: menu do navegador → "Instalar app" (ou "Adicionar à tela inicial").\nSe o app já estiver instalado, abra-o pelos seus apps.',
   },
+  ro: {
+    install: 'Instalează',
+    installTitle: 'Instalează learn2learn',
+    installIos1: 'Atinge butonul Partajare',
+    installIos2: 'Atinge „Afișează mai multe”',
+    installIos3: 'Atinge „Adaugă la ecranul principal”',
+    installFirefox: 'Firefox pe computer nu poate instala aplicații web.\nFolosește Chrome sau Edge, ori Firefox pe Android (meniu → Instalează).',
+    installSafari: 'Pentru instalare: Fișier → Adaugă în Dock.',
+    installOther: 'Pentru instalare: meniul browserului → „Instalează aplicația” (sau „Adaugă la ecranul principal”).\nDacă aplicația este deja instalată, deschide-o din aplicațiile tale.',
+  },
 });

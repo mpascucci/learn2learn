@@ -1,6 +1,6 @@
 # Learn2Learn
 
-**English** · [Italiano](docs/README.it.md) · [Français](docs/README.fr.md) · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Português](docs/README.pt.md)
+**English** · [Italiano](docs/README.it.md) · [Français](docs/README.fr.md) · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Português](docs/README.pt.md) · [Română](docs/README.ro.md)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25200690.svg)](https://doi.org/10.5281/zenodo.25200690)
 
