@@ -1,7 +1,7 @@
 // Footer Share button (#shareBtn) and its dialog: a QR code of the public URL (static SVG, generated once),
 // a Copy link button (clipboard, with a prompt() fallback) and the system share sheet when available.
 (() => {
-  const SHARE_URL = 'https://mpascucci.github.io/learn2learn/';
+  const SHARE_URL = 'https://mpascucci.github.io/learn2learn/app/';
   const dialog = document.getElementById('shareDialog');
   const btn = document.getElementById('shareBtn');
   if (!dialog || !btn) return;

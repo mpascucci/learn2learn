@@ -433,7 +433,7 @@
     }
 
     load();
-    return { setActive, rename, toggle, isTimed, timing, elapsed, addManual, record, setFill, getFill, remove, list, history, total, addArea, initArea, exportData, importData, describeArea, isTasks, tick, renameArea, setAreaColor, removeArea, setArea, areas: () => areas.map((a) => ({ ...a })), save, load };
+    return { setActive, rename, toggle, isTimed, timing, elapsed, addManual, record, setFill, getFill, remove, list, history, total, addArea, initArea, exportData, importData, describeArea, isTasks, tick, renameArea, setAreaColor, removeArea, setArea, areas: () => areas.map(({ edited, own, linked, ...a }) => a), save, load };
   }
 
   if (typeof module !== 'undefined') { module.exports = { create, dayOf }; return; }

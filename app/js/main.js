@@ -33,6 +33,7 @@ Learn2learn.mount(document.getElementById('cards'), {
   text: (key, vars) => t(`l2l.${key}`, vars),
   locale: () => I18N.lang,
   view,
+  settingsExtra: () => Transfer.buttons(),
   onView: (now) => STORE.set(VIEW_KEY, now),
   drawer: true,
   // The link of an area, on the clipboard: named "learn2learn-<area>" where links are shown, else the address.
@@ -67,11 +68,14 @@ function copyLink(url, label) {
 }
 
 // A link that sets up an area (js/link.js). It is used once: taken out of the address, so a reload does not repeat it.
+// One that would change an area already there asks first.
 function openLink() {
   const set = parseLink(location.hash);
   if (!set) return;
-  Learn2learn.initArea(set);
   history.replaceState(null, '', location.pathname + location.search);
+  const plan = Learn2learn.initArea(set, true);
+  if (plan.existing && Transfer.changes(plan.summary)) Transfer.confirmLink(plan, () => Learn2learn.initArea(set));
+  else Learn2learn.initArea(set);
 }
 addEventListener('hashchange', openLink);
 openLink();

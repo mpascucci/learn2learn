@@ -28,6 +28,7 @@ self.APP_FILES = [
   'js/merge.js',
   'js/learn2learn.js',
   'js/link.js',
+  'js/transfer.js',
   'js/install.js',
   'js/share.js',
   'js/credits.js',

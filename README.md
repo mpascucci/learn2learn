@@ -1,8 +1,14 @@
 # Learn2Learn
 
-Learn2Learn is an installable local and offline application designed to visualize the process of forgetting, to help students/learners feel the need of practicing to improve their knowledge. By tracing the practice activities it also helps prioritizing tasks and follow a practicing routine.
+**English** · [Italiano](docs/README.it.md) · [Français](docs/README.fr.md) · [Español](docs/README.es.md) · [Deutsch](docs/README.de.md) · [Português](docs/README.pt.md)
+
+*Learn2Learn* is an installable local and offline application designed to visualize the process of forgetting, to help students/learners feel the need of practicing to improve their knowledge. By tracing the practice activities it also helps prioritizing tasks and follow a practicing routine.
 
 <p align="center"><a href="https://mpascucci.github.io/learn2learn/app/"><img src="https://img.shields.io/badge/OPEN_THE_APP-1f6feb?style=for-the-badge" alt="Open the app" height="40"></a></p>
+
+<p align="center">
+  <a href="docs/screenshots/phone.png"><img src="docs/screenshots/phone.png" alt="Learn2Learn on a phone" width="95"></a>
+</p>
 
 ## Memory model
 
@@ -10,9 +16,17 @@ Each bar shows how fresh your memory of an activity is. It fades along the forge
 
 [Forgetting curve on Wikipedia](https://en.wikipedia.org/wiki/Forgetting_curve)
 
+<p align="center">
+  <img src="docs/forgetting-curve.svg" alt="The forgetting curve: repetitions flatten it" width="360"><br>
+  <sub>Plot: <a href="https://commons.wikimedia.org/wiki/File:ForgettingCurve.svg">Wikimedia Commons</a></sub>
+</p>
+
+
 ## Share an area
 
 Open Areas and press the chain button beside an area to copy its link. Whoever opens the link gets the area and its activities, without your history. For example, a teacher can prepare a study area with activities for the students.
+
+Example: [a Saxophone area](https://mpascucci.github.io/learn2learn/app/#area=Saxophone&color=orange&type=timed&activity=Long+tones&activity=Scales&activity=Arpeggios) with Long tones, Scales and Arpeggios.
 
 ## Privacy
 
