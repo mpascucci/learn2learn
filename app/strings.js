@@ -2,6 +2,10 @@
 // only holds strings built in JS. The l2l.* keys are the texts of the cards (js/learn2learn.js).
 I18N.add({
   en: {
+    persistTitle: 'Keep your data on this device',
+    persistText: 'The browser may delete this app’s data when the device runs low on space. Allow permanent storage to protect your practice history. Your browser may ask you to confirm.',
+    persistAllow: 'Allow',
+    persistLater: 'Not now',
     exportData: 'Export',
     importData: 'Import',
     exportedOn: 'Exported on {t}',
@@ -62,6 +66,10 @@ I18N.add({
     'l2l.confirm': 'Delete “{t}” and its history?',
   },
   it: {
+    persistTitle: 'Conserva i tuoi dati su questo dispositivo',
+    persistText: 'Il browser può cancellare i dati di questa app quando lo spazio sul dispositivo scarseggia. Consenti la memoria permanente per proteggere la cronologia di studio. Il browser potrebbe chiederti conferma.',
+    persistAllow: 'Consenti',
+    persistLater: 'Non ora',
     exportData: 'Esporta',
     importData: 'Importa',
     exportedOn: 'Esportato il {t}',
@@ -133,6 +141,10 @@ I18N.add({
     'l2l.confirm': 'Eliminare “{t}” e la sua cronologia?',
   },
   fr: {
+    persistTitle: 'Gardez vos données sur cet appareil',
+    persistText: 'Le navigateur peut supprimer les données de cette app quand l’appareil manque de place. Autorisez le stockage permanent pour protéger votre historique de travail. Votre navigateur peut vous demander de confirmer.',
+    persistAllow: 'Autoriser',
+    persistLater: 'Plus tard',
     exportData: 'Exporter',
     importData: 'Importer',
     exportedOn: 'Exporté le {t}',
@@ -204,6 +216,10 @@ I18N.add({
     'l2l.confirm': 'Supprimer « {t} » et son historique ?',
   },
   es: {
+    persistTitle: 'Conserva tus datos en este dispositivo',
+    persistText: 'El navegador puede borrar los datos de esta app cuando el dispositivo se queda sin espacio. Permite el almacenamiento permanente para proteger tu historial de práctica. Tu navegador puede pedirte confirmación.',
+    persistAllow: 'Permitir',
+    persistLater: 'Ahora no',
     exportData: 'Exportar',
     importData: 'Importar',
     exportedOn: 'Exportado el {t}',
@@ -275,6 +291,10 @@ I18N.add({
     'l2l.confirm': '¿Eliminar “{t}” y su historial?',
   },
   de: {
+    persistTitle: 'Deine Daten auf diesem Gerät behalten',
+    persistText: 'Der Browser kann die Daten dieser App löschen, wenn der Speicher knapp wird. Erlaube dauerhaften Speicher, um deinen Übeverlauf zu schützen. Dein Browser fragt eventuell nach einer Bestätigung.',
+    persistAllow: 'Erlauben',
+    persistLater: 'Nicht jetzt',
     exportData: 'Exportieren',
     importData: 'Importieren',
     exportedOn: 'Exportiert am {t}',
@@ -346,6 +366,10 @@ I18N.add({
     'l2l.confirm': '„{t}“ samt Verlauf löschen?',
   },
   pt: {
+    persistTitle: 'Mantenha seus dados neste dispositivo',
+    persistText: 'O navegador pode apagar os dados deste app quando o dispositivo fica com pouco espaço. Permita o armazenamento permanente para proteger seu histórico de estudo. Seu navegador pode pedir confirmação.',
+    persistAllow: 'Permitir',
+    persistLater: 'Agora não',
     exportData: 'Exportar',
     importData: 'Importar',
     exportedOn: 'Exportado em {t}',
@@ -417,6 +441,10 @@ I18N.add({
     'l2l.confirm': 'Excluir “{t}” e seu histórico?',
   },
   ro: {
+    persistTitle: 'Păstrează-ți datele pe acest dispozitiv',
+    persistText: 'Browserul poate șterge datele acestei aplicații când dispozitivul rămâne fără spațiu. Permite stocarea permanentă pentru a-ți proteja istoricul de exersare. Browserul ți-ar putea cere confirmarea.',
+    persistAllow: 'Permite',
+    persistLater: 'Nu acum',
     exportData: 'Exportă',
     importData: 'Importă',
     exportedOn: 'Exportat la {t}',

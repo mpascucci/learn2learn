@@ -58,6 +58,8 @@ infoDialog.addEventListener('click', (e) => { if (e.target === infoDialog) infoD
 document.getElementById('add').addEventListener('click', Learn2learn.askNew);
 document.getElementById('settings').addEventListener('click', Learn2learn.askSettings);
 document.getElementById('areas').addEventListener('click', Learn2learn.manageAreas);
+// Persistent storage (js/persist.js), asked once after the first use of the cards.
+for (const id of ['cards', 'add', 'areas']) document.getElementById(id).addEventListener('click', Persist.used);
 
 // Called straight from the click: Safari refuses the clipboard later.
 function copyLink(url, label) {

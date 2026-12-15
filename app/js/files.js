@@ -29,6 +29,7 @@ self.APP_FILES = [
   'js/learn2learn.js',
   'js/link.js',
   'js/transfer.js',
+  'js/persist.js',
   'js/install.js',
   'js/share.js',
   'js/credits.js',
