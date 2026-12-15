@@ -9,6 +9,8 @@ const VIEW_KEY = 'view:v1';
 const view = STORE.get(VIEW_KEY, {}, (v) => ({
   area: typeof v?.area === 'string' ? v.area : '',
   drawer: typeof v?.drawer === 'boolean' ? v.drawer : true,
+  grouped: v?.grouped === true,
+  groups: Array.isArray(v?.groups) ? v.groups.filter((id) => typeof id === 'string') : [],
   open: Array.isArray(v?.open) ? v.open.filter((id) => typeof id === 'string') : [],
   scroll: STORE.clamp(v?.scroll, 0, 1e6, 0),
 }));
@@ -27,6 +29,16 @@ areaSelect.addEventListener('change', () => {
   Learn2learn.askNewArea();
 });
 I18N.onChange(fillAreas);
+
+// Group by area: a folding card per area (only with all areas shown, so the button hides otherwise).
+const groupButton = document.getElementById('group');
+let grouped = view.grouped;
+groupButton.setAttribute('aria-pressed', String(grouped));
+groupButton.addEventListener('click', () => {
+  grouped = !grouped;
+  groupButton.setAttribute('aria-pressed', String(grouped));
+  Learn2learn.group(grouped);
+});
 
 // The cards redraw every second, so they follow a language switch by themselves.
 Learn2learn.mount(document.getElementById('cards'), {
@@ -48,6 +60,7 @@ Learn2learn.mount(document.getElementById('cards'), {
   onAreas: (list, shown) => {
     areas = list;
     shownArea = shown;
+    groupButton.hidden = shown !== '';
     fillAreas();
   },
 });

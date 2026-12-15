@@ -17,6 +17,11 @@
 .info-body h3 { margin: 16px 0 8px; font-size: 1rem; }
 .toolbar { display: flex; align-items: center; gap: 8px; margin: 14px 0; }
 .head .l2l-btn, .toolbar .l2l-btn { min-height: 44px; }
+.toolbar #group { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+.toolbar #group svg { margin: 0; }
+@media (max-width: 699px), (max-height: 499px) { .toolbar #group { width: 44px; padding: 0; } }   /* the icon alone, as the header's buttons */
+.toolbar #group[hidden] { display: none; }
+.toolbar #group[aria-pressed="true"] { border-color: var(--focus, #2462c4); background: color-mix(in srgb, var(--focus, #2462c4) 15%, transparent); color: var(--focus, #2462c4); }
 .toolbar select { flex: 1; min-width: 0; padding: 0 10px; text-overflow: ellipsis; }
 .head .l2l-btn svg { vertical-align: -.2em; margin-right: .15em; }
 #cards { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; overflow: hidden; }   /* holds the drawer */

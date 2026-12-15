@@ -446,7 +446,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) core.save(); });
   root.addEventListener('storage', (e) => { if ([KEY, SETTINGS, AREAS, DELETED].includes(e.key)) core.load(); });
 
-  const TEXT = { today: '{t} today', notToday: 'not today', doneToday: 'done today', life: 'memory', max: 'max: {t}', rename: 'Rename', start: 'Start: {t}', stop: 'Stop: {t}',
+  const TEXT = { today: '{t} today', notToday: 'not today', doneToday: 'done today', life: 'memory', noArea: 'No area', timedHint: 'Counts your practice time: start a timer or add minutes.', tasksHint: 'Just tick it when done: no time is counted.', groupByArea: 'Group by area', max: 'max: {t}', rename: 'Rename', start: 'Start: {t}', stop: 'Stop: {t}',
     newTitle: 'New activity', name: 'Title', add: 'Add', cancel: 'Cancel', refill: 'Done now: {t}', howLong: 'How long?', hourMore: '1 h or more', settings: 'Settings', fillLabel: 'Minutes of practice that fill a memory bar of timed activities (default value)', fillLabelOne: 'Minutes of practice that fill the memory bar of this activity', save: 'Save', total: '{t} in total', done: 'done', delete: 'Delete', confirm: 'Delete “{t}” and its history?',
     area: 'Area', allAreas: 'All areas', calendar: 'Calendar', timed: 'Timed', tasks: 'Tasks', areaType: 'Type', tick: 'Done: {t}', daysDone: 'Days done: {t}', doneShare: '{t}% done today', copyLink: 'Copy link', copied: 'Copied!', linkCopied: 'Link to the area copied to clipboard', color: 'Colour', colorN: 'Colour {t}', newArea: 'New area…', newAreaTitle: 'New area', areaName: 'Name', areas: 'Areas', moveToArea: 'Move to area', close: 'Close', confirmArea: 'Delete the area “{t}”?\nIts activities and their history are deleted.' };
   const duration = (ms) => {
@@ -461,7 +461,7 @@
   };
   const el = (tag, cls) => Object.assign(document.createElement(tag), { className: cls });
 
-  let ask = () => {}, settings = () => {}, manage = () => {}, askArea = () => {}, show = () => {}, init = () => {}, load = () => null;   // set by mount (they need the texts)
+  let ask = () => {}, settings = () => {}, manage = () => {}, askArea = () => {}, show = () => {}, regroup = () => {}, init = () => {}, load = () => null;   // set by mount (they need the texts)
   // The colours as buttons, `current` pressed; picked(n) is told the one pressed.
   function swatches(text, current, picked) {
     const box = el('div', 'l2l-colors');
@@ -510,7 +510,10 @@
       for (const type of ['timed', 'tasks']) {
         const choice = el('label', ''), radio = el('input', '');
         Object.assign(radio, { type: 'radio', name: 'type', value: type, checked: type === 'timed' });
-        choice.append(radio, text(type));
+        const words = el('span', ''), hint = el('small', 'l2l-hint');
+        hint.textContent = text(`${type}Hint`);
+        words.append(text(type), hint);
+        choice.append(radio, words);
         types.append(choice);
       }
       label.after(types);
@@ -594,6 +597,7 @@
   const DELETE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const START_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
   const STOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg>';
+  const GROUP_MIN = 260, GROUP_GAP = 8;   // the narrowest column of area cards, and the gap (as css/learn2learn.css)
   const CHEVRON_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const TICK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><g transform="rotate(-45 12 12)"><rect x="1" y="8" width="13" height="8" rx="4"/><rect x="10" y="8" width="13" height="8" rx="4"/></g></svg>';   // a chain of two links
@@ -602,6 +606,11 @@
   function mount(box, { label = (id) => id, text = (key, p) => TEXT[key].replace('{t}', () => p?.t), color = () => '', background = () => '', icon = () => null, locale = () => 'en', view = {}, onView = () => {}, onAreas = () => {}, drawer = false, share = null, settingsExtra = () => null } = {}) {
     let shown = view.area ?? '', told = '';   // the area shown, and what onAreas was last told
     const unfolded = new Set(view.open);
+    let grouped = view.grouped === true;   // the activities in a folding card per area (only when all areas are shown)
+    const groupsOpen = new Set(view.groups), groups = new Map();   // groups: area id ('': none) -> its card
+    // Grouped, the cards stand in columns (as many as fit; counted on the scroller's whole width, so a scrollbar appearing does not change them). An area takes a column when it first appears, row by row, and keeps it.
+    const cols = [], colOf = new Map();
+    let colCount = 0;
     let ready = false;   // nothing is reported while the view is being restored
     const empty = el('hr', 'l2l-empty'), ul = el('ul', 'l2l-list'), cards = new Map();
     const scroll = el('div', 'l2l-scroll'), overview = el('div', 'l2l-overview'), all = { box: el('div', ''), drawn: '' };
@@ -610,7 +619,7 @@
     const report = () => {
       if (!ready) return;
       const ids = new Set(core.list().map((x) => x.id));
-      onView({ area: shown, drawer: opened, open: [...unfolded].filter((id) => ids.has(id)), scroll: Math.round(scroll.scrollTop) });
+      onView({ area: shown, drawer: opened, grouped, groups: [...groupsOpen], open: [...unfolded].filter((id) => ids.has(id)), scroll: Math.round(scroll.scrollTop) });
     };
     let scrolled;
     scroll.addEventListener('scroll', () => { clearTimeout(scrolled); scrolled = setTimeout(report, 200); });
@@ -637,6 +646,24 @@
     }
     overview.append(all.box);
     box.replaceChildren(scroll, overview);
+    // An area's card when grouped: a folding header (name, number of activities, their mean memory) over its activities.
+    function group(key) {
+      const li = el('div', 'l2l-group'), head = Object.assign(el('button', 'l2l-group-head'), { type: 'button', innerHTML: CHEVRON_ICON });
+      const label = el('span', 'l2l-group-name'), count = el('span', 'l2l-group-count'), mem = el('div', 'l2l-group-mem'), fill = el('i', ''), subs = el('ul', 'l2l-subs');
+      mem.append(fill);
+      head.append(label, count, mem);
+      const sync = () => head.setAttribute('aria-expanded', String(!subs.hidden));
+      subs.hidden = !groupsOpen.has(key);
+      sync();
+      head.addEventListener('click', () => {
+        subs.hidden = !subs.hidden;
+        groupsOpen[subs.hidden ? 'delete' : 'add'](key);
+        sync();
+        report();
+      });
+      li.append(head, subs);
+      return { li, head, label, count, fill, subs };
+    }
     function card(id, manual, task) {
       const li = el('li', 'l2l-card'), head = el('div', 'l2l-head'), time = el('span', 'l2l-time');
       const name = Object.assign(el('button', 'l2l-name'), { type: 'button' });   // the keyboard's way to unfold
@@ -789,7 +816,37 @@
       const list = core.list(shown);
       empty.hidden = list.length > 0;
       for (const [id, c] of cards) if (!list.some((x) => x.id === id)) { c.li.remove(); cards.delete(id); }
-      list.forEach(({ id, title, level, ms, today, total, days, task, color: own, area: home }, i) => {
+      // Cards go where they are told: the list, or the card of their area; `put` places a node at the next free spot.
+      const slots = new Map(), put = (parent, node) => {
+        const n = slots.get(parent) ?? 0;
+        slots.set(parent, n + 1);
+        if (parent.children[n] !== node) parent.insertBefore(node, parent.children[n] ?? null);
+      };
+      const grouping = grouped && !shown;
+      ul.classList.toggle('l2l-grouped', grouping);
+      const keys = grouping ? [...areas.map((a) => a.id), ''].filter((k) => list.some((x) => x.area === k)) : [];
+      for (const [k, g] of groups) if (!keys.includes(k)) { g.li.remove(); groups.delete(k); colOf.delete(k); }
+      if (!grouping) colOf.clear();
+      else {
+        const n = Math.max(1, Math.min(4, Math.floor((scroll.offsetWidth + GROUP_GAP) / (GROUP_MIN + GROUP_GAP))));
+        if (n !== colCount) { colOf.clear(); colCount = n; }   // the width changed: fill again by row
+        while (cols.length < n) cols.push(el('li', 'l2l-col'));
+        for (let i = 0; i < n; i++) { slots.set(cols[i], 0); put(ul, cols[i]); }
+      }
+      for (const k of keys) {
+        if (!groups.has(k)) groups.set(k, group(k));
+        if (!colOf.has(k)) colOf.set(k, colOf.size % colCount);
+        const g = groups.get(k), of = list.filter((x) => x.area === k), own = areas.find((a) => a.id === k);
+        const name = own ? own.name : text('noArea'), mean = Math.round(100 * of.reduce((sum, x) => sum + x.level, 0) / of.length);
+        write(g.label, name);
+        g.label.title = name;
+        write(g.count, String(of.length));
+        g.fill.style.width = `${mean}%`;
+        g.li.style.setProperty('--l2l-bg', own?.color ? `var(--l2l-c${own.color})` : '');
+        g.li.toggleAttribute('data-tinted', !!own?.color);
+        put(cols[colOf.get(k)], g.li);
+      }
+      list.forEach(({ id, title, level, ms, today, total, days, task, color: own, area: home }) => {
         const manual = title !== undefined;
         if (!cards.has(id)) cards.set(id, card(id, manual, task));
         const c = cards.get(id), pct = Math.round(level * 100);
@@ -817,9 +874,10 @@
         c.fill.style.width = `${pct}%`;
         c.bar.setAttribute('aria-valuenow', pct);
         c.bar.setAttribute('aria-label', `${name}: ${text('life')}`);
-        if (ul.children[i] !== c.li) ul.insertBefore(c.li, ul.children[i] ?? null);
+        put(grouping ? groups.get(home).subs : ul, c.li);
         if (!c.detail.hidden) calendar(c, id, total, areas.find((a) => a.id === home)?.name, task ? text('daysDone', { t: days }) : '', !home && areas.some((a) => !core.isTasks(a.id)) ? askMove(id) : null);
       });
+      for (const [parent, n] of slots) while (parent.children.length > n) parent.lastChild.remove();   // what is left over
       if (handle) handle.title = handle.ariaLabel = text('calendar');
       calendar(all, null, core.total(shown));
       room();
@@ -890,6 +948,7 @@
       dialog.showModal();
     }
     show = (id) => { shown = id; draw(); };
+    regroup = (on) => { grouped = on; draw(); report(); };
     init = (set, dry) => {
       const result = core.initArea(set, text(set.type), dry);
       if (!dry) show(result.area);
@@ -912,5 +971,5 @@
     setInterval(() => { for (const [id, c] of cards) if (core.isTimed(id)) write(c.time, clock(core.elapsed(id))); }, 200);
   }
 
-  root.Learn2learn = { setActive: core.setActive, timing: core.timing, mount, askNew: () => ask(), askSettings: () => settings(), manageAreas: () => manage(), showArea: (id) => show(id), askNewArea: () => askArea(), initArea: (set, dry) => init(set, dry), exportData: () => core.exportData(), importData: (data, mode, dry) => load(data, mode, dry) };
+  root.Learn2learn = { setActive: core.setActive, timing: core.timing, mount, askNew: () => ask(), askSettings: () => settings(), manageAreas: () => manage(), showArea: (id) => show(id), group: (on) => regroup(on), askNewArea: () => askArea(), initArea: (set, dry) => init(set, dry), exportData: () => core.exportData(), importData: (data, mode, dry) => load(data, mode, dry) };
 })(typeof window !== 'undefined' ? window : globalThis);

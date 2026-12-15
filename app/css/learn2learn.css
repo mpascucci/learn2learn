@@ -7,6 +7,24 @@
 .l2l-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .l2l-card { padding: 10px 12px; border: 1px solid var(--line, #c3c8ce); border-radius: 10px; background: var(--l2l-bg, var(--tab-active, #fff)); color: var(--text, #1b1e22); }
 .l2l-card[data-tinted] { --text: #1b1e22; --muted: #4f565e; }   /* the shades are light in any theme */
+/* Grouped by area: a card per area (in its colour), folding, with the activities as smaller cards inside */
+.l2l-group { border: 1px solid var(--line, #c3c8ce); border-radius: 10px; background: var(--l2l-bg, var(--tab-active, #fff)); color: var(--text, #1b1e22); min-width: 0; }
+.l2l-group[data-tinted] { --text: #1b1e22; --muted: #4f565e; --line: #0000001f; }
+.l2l-group-head { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 12px 8px 8px; border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.l2l-group-head:focus-visible { outline: 2px solid var(--focus, #2462c4); outline-offset: -2px; }
+.l2l-group-head svg { flex: none; width: 16px; height: 16px; color: var(--muted, #5d646c); transition: rotate .15s; }
+.l2l-group-head[aria-expanded="false"] svg { rotate: -90deg; }
+.l2l-group-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.l2l-group-count { flex: none; color: var(--muted, #5d646c); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.l2l-group-mem { flex: 0 1 30%; min-width: 40px; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line, #c3c8ce); }
+.l2l-group-mem i { display: block; height: 100%; border-radius: 3px; background: var(--focus, #2462c4); }
+.l2l-group-head[aria-expanded="true"] .l2l-group-mem { display: none; }
+.l2l-list.l2l-grouped { display: flex; flex-direction: row; align-items: flex-start; gap: 8px; }   /* columns (js), each as tall as its own cards */
+.l2l-col { flex: 1 1 0; min-width: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.l2l-subs { list-style: none; margin: 0; padding: 0 10px 10px; display: flex; flex-direction: column; gap: 8px; }
+.l2l-subs[hidden] { display: none; }
+.l2l-subs .l2l-card { min-width: 0; padding: 8px 10px; border-radius: 8px; background: var(--hover, transparent); }
+.l2l-group[data-tinted] .l2l-subs .l2l-card { background: #ffffff8c; }
 .l2l-head { display: flex; align-items: center; column-gap: 8px; }
 .l2l-card { cursor: pointer; }
 .l2l-head .l2l-name + .l2l-icon { margin-left: auto; }   /* the buttons at the right end of the title line */
@@ -43,8 +61,10 @@
 .l2l-icon svg { width: 14px; height: 14px; }
 .l2l-refill { width: 26px; height: 26px; margin: -4px 0; }   /* takes no height in the title line */
 .l2l-tick { border-color: currentColor; color: var(--ok, #1d8742); }
-.l2l-types { display: flex; gap: 20px; margin-top: 10px; }
-.l2l-types label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.l2l-types { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.l2l-types label { display: flex; align-items: flex-start; gap: 8px; min-height: 44px; padding-top: 2px; cursor: pointer; }
+.l2l-types input { margin-top: 2px !important; }
+.l2l-hint { display: block; color: var(--muted, #5d646c); font-size: .8rem; }
 .l2l-dialog input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--focus, #2462c4); }
 .l2l-types + .l2l-foot { margin-top: 8px; }
 .l2l-timer { border-color: currentColor; color: var(--ok, #1d8742); }
