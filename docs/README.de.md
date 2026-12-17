@@ -16,7 +16,7 @@
 
 ## Gedächtnismodell
 
-Jeder Balken zeigt, wie frisch die Erinnerung an eine Aktivität ist. Er sinkt entlang der Vergessenskurve. Übung füllt ihn auf. Nach dem ersten Übungstag sinkt ein voller Balken in 24 Stunden auf 37 %. Jeder weitere Übungstag verlangsamt das Sinken: am meisten, wenn der Balken beim Start etwa halb leer ist, wenig, wenn er noch voll oder schon leer ist. Die zwei Markierungen auf dem Balken zeigen den besten Moment: Zwischen ihnen wird der Balken orange.
+Jeder Balken zeigt, wie frisch die Erinnerung an eine Aktivität ist. Er sinkt entlang der Vergessenskurve. Übung füllt ihn auf. Nach dem ersten Übungstag sinkt ein voller Balken in 24 Stunden auf 37 %. Jeder weitere Übungstag verlangsamt das Sinken: am meisten, wenn der Balken beim Start etwa halb leer ist, wenig, wenn er noch voll oder schon leer ist. Der grüne Bereich eines Balkens zeigt den besten Moment: Dort wird der Balken grün.
 
 [Vergessenskurve auf Wikipedia (Englisch)](https://en.wikipedia.org/wiki/Forgetting_curve)
 

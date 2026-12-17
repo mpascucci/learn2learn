@@ -16,7 +16,7 @@
 
 ## Modelo de memoria
 
-Cada barra muestra lo fresco que está el recuerdo de una actividad. Se vacía según la curva del olvido. La práctica la rellena. Tras el primer día de práctica, una barra llena baja al 37 % en 24 horas. Cada día más de práctica frena la bajada: sobre todo si al empezar la barra está medio vacía, poco si sigue llena o ya está vacía. Las dos marcas de la barra señalan el mejor momento: entre ellas, la barra se vuelve naranja.
+Cada barra muestra lo fresco que está el recuerdo de una actividad. Se vacía según la curva del olvido. La práctica la rellena. Tras el primer día de práctica, una barra llena baja al 37 % en 24 horas. Cada día más de práctica frena la bajada: sobre todo si al empezar la barra está medio vacía, poco si sigue llena o ya está vacía. La zona verde de la barra señala el mejor momento: ahí la barra se vuelve verde.
 
 [La curva del olvido en Wikipedia (en inglés)](https://en.wikipedia.org/wiki/Forgetting_curve)
 

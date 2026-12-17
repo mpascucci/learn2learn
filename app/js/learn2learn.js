@@ -904,7 +904,7 @@
         c.li.toggleAttribute('data-tinted', own > 0);
         c.fill.style.width = `${pct}%`;
         c.bar.setAttribute('aria-valuenow', pct);
-        // the best moment to practise: between the two marks of the bar, not yet done today
+        // the best moment to practise: in the green band of the bar, not yet done today
         const best = !today && level >= BEST[0] && level <= BEST[1];
         c.bar.toggleAttribute('data-best', best);
         c.bar.toggleAttribute('data-low', level < BEST[0]);   // past that moment: red
