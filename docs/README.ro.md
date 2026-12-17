@@ -16,7 +16,7 @@
 
 ## Modelul memoriei
 
-Fiecare bară arată cât de proaspătă este amintirea unei activități. Scade după curba uitării. Exersarea o reumple. După prima zi de exersare, o bară plină scade la 37% în 24 de ore. Fiecare zi de exersare în plus încetinește scăderea.
+Fiecare bară arată cât de proaspătă este amintirea unei activități. Scade după curba uitării. Exersarea o reumple. După prima zi de exersare, o bară plină scade la 37% în 24 de ore. Fiecare zi de exersare în plus încetinește scăderea: cel mai mult când începi cu bara pe jumătate goală, puțin dacă e încă plină sau deja goală. Cele două semne de pe bară arată cel mai bun moment: între ele, bara devine portocalie.
 
 [Curba uitării pe Wikipedia (în engleză)](https://en.wikipedia.org/wiki/Forgetting_curve)
 

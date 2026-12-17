@@ -52,7 +52,7 @@ test('a side with the whole history keeps its bar; two halves are worked out aga
   assert.equal(card(laptop, id).days, 1);
 });
 
-test('same name in areas of the same name and type: one activity, the same id on both', () => {
+test('same name in areas of the same name: one activity, the same id on both', () => {
   const phone = device(), laptop = device();
   for (const d of [phone, laptop]) {
     later();
@@ -174,4 +174,14 @@ test('a newer link updates what an older one made, but not what the student chan
   teacher.core.remove(b);
   student.core.initArea(teacher.core.describeArea(area));
   assert.equal(titles(student).length, 3);   // removed by the teacher: kept
+});
+
+test('an export with a typed area merges into the area of that name, its activities as tasks', () => {
+  const d = device();
+  const area = d.core.addArea('Home');
+  d.core.importData({ app: 'learn2learn', format: 1, areas: [{ id: 'area:old', name: 'Home', type: 'tasks' }], items: { 'manual:old': { title: 'Dishes', area: 'area:old', marks: [] } }, deleted: {} });
+  assert.equal(d.core.areas().length, 1);
+  assert.equal(card(d, 'manual:old').task, true);
+  assert.equal(card(d, 'manual:old').area, d.core.areas()[0].id);
+  assert.ok(area);
 });

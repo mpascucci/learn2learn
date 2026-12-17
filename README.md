@@ -16,7 +16,7 @@
 
 ## Memory model
 
-Each bar shows how fresh your memory of an activity is. It fades along the forgetting curve. Practice refills it. After the first day of practice, a full bar drops to 37% in 24 hours. Each further day of practice slows the fading.
+Each bar shows how fresh your memory of an activity is. It fades along the forgetting curve. Practice refills it. After the first day of practice, a full bar drops to 37% in 24 hours. Each further day of practice slows the fading: the most when you start with the bar about half empty, little when it is still full or already empty. The two marks on a bar show the best moment: between them the bar turns orange.
 
 [Forgetting curve on Wikipedia](https://en.wikipedia.org/wiki/Forgetting_curve)
 

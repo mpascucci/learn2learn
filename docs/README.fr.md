@@ -16,7 +16,7 @@
 
 ## Modèle de mémoire
 
-Chaque barre montre la fraîcheur du souvenir d’une activité. Elle baisse selon la courbe de l’oubli. La pratique la remplit. Après le premier jour de pratique, une barre pleine tombe à 37 % en 24 heures. Chaque autre jour de pratique ralentit la baisse.
+Chaque barre montre la fraîcheur du souvenir d’une activité. Elle baisse selon la courbe de l’oubli. La pratique la remplit. Après le premier jour de pratique, une barre pleine tombe à 37 % en 24 heures. Chaque autre jour de pratique ralentit la baisse : surtout quand vous commencez avec la barre à moitié vide, peu si elle est encore pleine ou déjà vide. Les deux repères d’une barre indiquent le meilleur moment : entre eux, la barre devient orange.
 
 [La courbe de l’oubli sur Wikipédia (en anglais)](https://en.wikipedia.org/wiki/Forgetting_curve)
 

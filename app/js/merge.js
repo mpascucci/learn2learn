@@ -43,21 +43,34 @@
     };
     if (typeof v.title === 'string') item.title = v.title.slice(0, MAX_NAME);
     if (typeof v.area === 'string') item.area = v.area;
+    if (v.task === true) item.task = true;
+    if (Number.isFinite(v.strength) && v.strength >= 0) item.strength = v.strength;
     if (num(v.made)) item.made = v.made;
     if (Number.isFinite(v.fill) && v.fill >= 5 && v.fill <= 120) item.fill = v.fill;
     if (isObject(v.spans)) item.spans = table(v.spans, isDay, (list) => (Array.isArray(list) ? list.filter((s) => Array.isArray(s) && s.length === 2 && s.every(Number.isFinite)) : undefined));
     return item;
   }
+  // Areas used to be timed or of tasks: their activities are so now. In place; true: something was changed.
+  function retype(areas, items) {
+    const typed = areas.filter((a) => 'type' in a);
+    const tasks = new Set(typed.filter((a) => a.type === 'tasks').map((a) => a.id));
+    for (const item of Object.values(items)) if (tasks.has(item.area)) item.task = true;
+    for (const area of typed) delete area.type;
+    return typed.length > 0;
+  }
+
   // The state in an exported file, or null if it is not one. Anything unexpected in it is left out.
   function clean(data) {
     if (data?.app !== 'learn2learn' || data.format !== 1) return null;
-    return {
+    const state = {
       areas: (Array.isArray(data.areas) ? data.areas : []).map(cleanArea).filter(Boolean),
       items: table(data.items, safeKey, cleanItem),
       deleted: times(data.deleted),
       fill: Number.isFinite(data.fill) && data.fill >= 5 && data.fill <= 120 ? data.fill : null,
       fillAt: num(data.fillAt),
     };
+    retype(state.areas, state.items);
+    return state;
   }
 
   // ---------- Merging ----------
@@ -84,7 +97,8 @@
   }
 
   // Both histories of an activity in one.
-  function mergeItem(a, b, fill, task) {
+  function mergeItem(a, b, fill) {
+    const task = !!(a.task || b.task);
     const by = copy(a.by ?? {});
     for (const [day, devices] of Object.entries(b.by ?? {})) {
       by[day] ??= {};
@@ -102,20 +116,21 @@
     const whole = [newer, older].find(complete);
     let state;
     if (whole) {
-      state = { level: whole.level, at: whole.at, days: whole.days, marks: copy(whole.marks) };
+      state = { level: whole.level, at: whole.at, days: whole.days, marks: copy(whole.marks), ...(whole.strength !== undefined && { strength: whole.strength }) };
     } else {   // worked out again, a practice day at a time
       const when = {};
       for (const [, at] of [...a.marks, ...b.marks]) { const day = dayOf(at); when[day] = Math.max(when[day] ?? 0, at); }
       const count = Math.max(a.days, b.days, days.length);
-      let level = 0, at = 0;
-      const replayed = days.map((day, i) => {
-        const t = when[day] ?? noon(day), strength = count - days.length + i;
+      let level = 0, at = 0, strength = count - days.length;   // of the days no longer kept, one each
+      const replayed = days.map((day) => {
+        const t = when[day] ?? noon(day);
         const left = strength > 0 && at ? level * Math.exp(-Math.max(0, t - at) / (strength * STRENGTH)) : 0;
         level = Math.min(1, left + (task || !log[day] ? 1 : log[day] / (fill * 60e3)));
         at = t;
-        return [level, at, strength + 1];
+        strength = strength ? strength + 4 * left * (1 - left) : 1;   // as add() in learn2learn.js
+        return [level, at, strength];
       });
-      state = { level, at, days: count, marks: replayed };
+      state = { level, at, days: count, strength, marks: replayed };
     }
     const spans = {};
     for (const [day, list] of [...Object.entries(a.spans ?? {}), ...Object.entries(b.spans ?? {})]) (spans[day] ??= []).push(...list);
@@ -132,6 +147,7 @@
     if (Object.keys(spans).length) out.spans = spans;
     const made = Math.min(a.made ?? Infinity, b.made ?? Infinity);
     if (made !== Infinity) out.made = made;
+    if (task) out.task = true;
     return fields(out, a, b, ['title', 'fill', 'area']);
   }
 
@@ -147,14 +163,14 @@
     };
     for (const theirArea of [...b.areas]) {
       if (a.areas.some((x) => x.id === theirArea.id)) continue;
-      const twin = a.areas.find((x) => same(x.name, theirArea.name) && x.type === theirArea.type && !b.areas.some((y) => y.id === x.id));
+      const twin = a.areas.find((x) => same(x.name, theirArea.name) && !b.areas.some((y) => y.id === x.id));
       if (!twin) continue;
       if (twin.id < theirArea.id) rename(b, theirArea.id, twin.id);
       else rename(a, twin.id, theirArea.id);
     }
     for (const [id, item] of Object.entries(b.items)) {
       if (a.items[id] || !item.area || item.title === undefined) continue;
-      const twin = Object.keys(a.items).find((key) => !b.items[key] && a.items[key].area === item.area && same(a.items[key].title, item.title));
+      const twin = Object.keys(a.items).find((key) => !b.items[key] && a.items[key].area === item.area && !a.items[key].task === !item.task && same(a.items[key].title, item.title));
       if (!twin) continue;
       if (twin < id) rename(b, id, twin);
       else rename(a, twin, id);
@@ -171,7 +187,7 @@
       const x = a.items[id], y = b.items[id];
       if (!x || !y) { items[id] = x ?? y; continue; }
       const own = latest(x, y, 'fill') ?? fill ?? defaultFill;
-      items[id] = mergeItem(x, y, own, areas.get(latest(x, y, 'area'))?.type === 'tasks');
+      items[id] = mergeItem(x, y, own);
     }
     // Deleted on one side: it goes, unless it was practised after that (never practised: made after).
     const deleted = { ...a.deleted };
@@ -191,19 +207,14 @@
   }
 
   // ---------- A link ----------
-  // Sets up or updates the area of a link (link.js). `newId(kind)` makes an id, `typeName` is the type as the user reads
-  // it. A link with ids updates what it made before, except what the user changed; one without only adds what is missing.
-  function applyLink(before, set, { now, typeName, newId }) {
-    const state = copy(before), ids = new Map(), date = set.date ?? 0, type = set.type === 'tasks' ? 'tasks' : undefined;
-    const fits = (area) => area.type === type;
-    let area = set.areaId ? state.areas.find((a) => a.id === set.areaId && fits(a)) : undefined;
+  // Sets up or updates the area of a link (link.js). `newId(kind)` makes an id.
+  // A link with ids updates what it made before, except what the user changed; one without only adds what is missing.
+  function applyLink(before, set, { now, newId }) {
+    const state = copy(before), ids = new Map(), date = set.date ?? 0;
+    let area = set.areaId ? state.areas.find((a) => a.id === set.areaId) : undefined;
     const known = !!area;
-    let name = set.area, existing = !!area;
-    while (!area) {
-      const named = state.areas.find((a) => same(a.name, name));
-      if (!named) break;
-      if (fits(named)) { area = named; existing = true; } else name += ` (${typeName ?? set.type})`;
-    }
+    area ??= state.areas.find((a) => same(a.name, set.area));
+    const existing = !!area;
     if (area && !known && set.areaId && !state.areas.some((a) => a.id === set.areaId)) {   // theirs from now on
       ids.set(area.id, set.areaId);
       for (const item of Object.values(state.items)) if (item.area === area.id) item.area = set.areaId;
@@ -212,7 +223,7 @@
     }
     if (!area) {
       const id = set.areaId && !state.areas.some((a) => a.id === set.areaId) ? set.areaId : newId('area');
-      area = { id, name, ...(set.color && { color: set.color }), ...(type && { type }), ...(date && { linked: date, edited: { name: date, color: date } }) };
+      area = { id, name: set.area, ...(set.color && { color: set.color }), ...(date && { linked: date, edited: { name: date, color: date } }) };
       state.areas.push(area);
       delete state.deleted[id];
     } else if (known && date > (area.linked ?? 0)) {
@@ -221,7 +232,7 @@
       area.linked = date;
     }
 
-    for (const { title, fill, id } of set.activities) {
+    for (const { title, fill, id, task } of set.activities) {
       let item = id ? state.items[id] : undefined;
       const mine = !item && Object.keys(state.items).find((key) => state.items[key].area === area.id && same(state.items[key].title, title));
       if (mine) {
@@ -235,11 +246,11 @@
       } else if (!item) {
         const key = id ?? newId('manual');
         item = state.items[key] = { title, made: now, level: 0, at: now, day: '', ms: 0, days: 0, total: 0, log: {}, by: {}, totals: {}, marks: [], area: area.id,
-          ...(!type && fill >= 5 && fill <= 120 && { fill }), ...(date && { linked: date, edited: { title: date, fill: date } }) };
+          ...(task && { task: true }), ...(!task && fill >= 5 && fill <= 120 && { fill }), ...(date && { linked: date, edited: { title: date, fill: date } }) };
         delete state.deleted[key];
       } else if (date > (item.linked ?? 0)) {
         if (!item.own?.title) { item.title = title; item.edited = { ...item.edited, title: date }; }
-        if (!item.own?.fill && !type && fill >= 5 && fill <= 120) { item.fill = fill; item.edited = { ...item.edited, fill: date }; }
+        if (!item.own?.fill && !item.task && fill >= 5 && fill <= 120) { item.fill = fill; item.edited = { ...item.edited, fill: date }; }
         item.linked = date;
       }
     }
@@ -262,7 +273,7 @@
     return { activities: count(before.items, after.items, activity), areas: count(byId(before.areas), byId(after.areas), (a) => JSON.stringify([a.name, a.color])) };
   }
 
-  const api = { dayOf, clean, merge, applyLink, diff };
+  const api = { dayOf, clean, retype, merge, applyLink, diff };
   if (typeof module !== 'undefined') module.exports = api;
   else window.Merge = api;
 })();

@@ -16,7 +16,7 @@
 
 ## Modelo de memória
 
-Cada barra mostra o quão fresca está a memória de uma atividade. Ela diminui seguindo a curva do esquecimento. A prática a recarrega. Depois do primeiro dia de prática, uma barra cheia cai para 37% em 24 horas. Cada novo dia de prática desacelera a queda.
+Cada barra mostra o quão fresca está a memória de uma atividade. Ela diminui seguindo a curva do esquecimento. A prática a recarrega. Depois do primeiro dia de prática, uma barra cheia cai para 37% em 24 horas. Cada novo dia de prática desacelera a queda: principalmente quando você começa com a barra meio vazia, pouco se ela ainda está cheia ou já está vazia. As duas marcas na barra mostram o melhor momento: entre elas, a barra fica laranja.
 
 [Curva do esquecimento na Wikipédia (em inglês)](https://en.wikipedia.org/wiki/Forgetting_curve)
 

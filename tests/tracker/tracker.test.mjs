@@ -61,7 +61,7 @@ test('ten minutes fill the bar, which empties more slowly after each further day
   close(card(id).level, Math.exp(-1));
   core.record(id, 10);
   clock.t += DAY;
-  close(card(id).level, Math.exp(-1 / 2));
+  close(card(id).level, Math.exp(-1 / (1 + 4 * Math.exp(-1) * (1 - Math.exp(-1)))));
 });
 
 test('the minutes that fill a bar: bounded, general or per activity', () => {
@@ -206,7 +206,7 @@ test("an area's colour can be changed, and is saved", () => {
 
 test('a task is ticked, not timed: the bar is full, no time is counted', () => {
   const { clock, core, card } = setup();
-  const area = core.addArea('Home', 1, 'tasks'), id = core.addManual('Dishes', area);
+  const area = core.addArea('Home', 1), id = core.addManual('Dishes', area, true);
   core.record(id, 10);
   core.toggle(id);
   assert.equal(core.timing(), false);
@@ -219,38 +219,79 @@ test('a task is ticked, not timed: the bar is full, no time is counted', () => {
   close(card(id).level, 1);
   assert.equal(card(id).days, 2);
   assert.equal(card(id).total, 0);
-  const timed = core.addManual('Piano', core.addArea('Music'));
+  const timed = core.addManual('Piano', area);
   core.tick(timed);
   close(card(timed).level, 0);
 });
 
-test('an area of tasks is 100% done on a day when all its tasks are ticked', () => {
+test('the score of a practised day: the bars of all activities over their number', () => {
   const { clock, core } = setup();
-  const area = core.addArea('Home', 1, 'tasks');
-  const a = core.addManual('a', area), b = core.addManual('b', area);
+  const area = core.addArea('Home', 1);
+  const a = core.addManual('a', area, true);
+  core.addManual('b', area, true);
+  const c = core.addManual('c', area);
   const share = (of) => core.history(null, 1, of)[0].share;
-  assert.equal(share(area), 0);
+  assert.equal(share(area), undefined);   // nothing practised
   core.tick(a);
-  assert.equal(share(area), 0.5);
-  assert.equal(share(), 0.5);
-  core.tick(b);
-  assert.equal(share(area), 1);
+  close(share(area), 1 / 3);   // those not started count as empty
+  core.record(c, 5);
+  close(share(area), 0.5);
+  close(share(), 0.5);
   clock.t += DAY;
-  core.addManual('c', area);
-  assert.equal(share(area), 0);
-  assert.equal(core.history(null, 2, area)[0].share, 1);   // a task added later does not change the past
-  core.tick(a);
-  core.record(core.addManual('timed'), 5);
-  assert.equal(share(), undefined);   // a day with time is shaded by its time
+  assert.equal(share(area), undefined);
+  core.addManual('d', area);
+  close(core.history(null, 2, area)[0].share, 0.5);   // an activity added later does not change the past
 });
 
-test('a timed activity can move to a timed area, not to one of tasks', () => {
+test('any activity can move to any area', () => {
   const { core, card } = setup();
-  const id = core.addManual('Run');
-  const tasks = core.addArea('Home', 0, 'tasks'), sport = core.addArea('Sport', 3);
-  core.setArea(id, tasks);
-  assert.equal(card(id).area, '');
+  const id = core.addManual('Run'), home = core.addArea('Home'), sport = core.addArea('Sport', 3);
+  core.addManual('Dishes', home, true);
+  core.setArea(id, home);
+  assert.equal(card(id).area, home);
   core.setArea(id, sport);
-  assert.equal(card(id).area, sport);
   assert.equal(card(id).color, 3);
+});
+
+test('areas saved with a type: their activities are tasks or timed', () => {
+  const storage = memoryStorage();
+  storage.setItem('l2l-app:areas', JSON.stringify([{ id: 'area:1', name: 'Home', type: 'tasks' }]));
+  storage.setItem('l2l-app:items', JSON.stringify({ 'manual:1': { title: 'Dishes', area: 'area:1', level: 0, at: 0, day: '', ms: 0, days: 0, total: 0, log: {}, by: {}, totals: {}, marks: [] } }));
+  const { core, card } = setup(storage);
+  assert.equal(card('manual:1').task, true);
+  assert.equal(core.areas()[0].type, undefined);
+  assert.equal(setup(storage).card('manual:1').task, true);   // saved so
+});
+
+test('a further day slows forgetting most when about half of the bar is left', () => {
+  // A day of full practice, then another one `wait` later: the bar a day after that.
+  const after = (wait) => {
+    const { clock, core, card } = setup();
+    const id = core.addManual('x');
+    core.record(id, 10);
+    clock.t += wait;
+    core.record(id, 10);
+    clock.t += DAY;
+    return card(id).level;
+  };
+  const strength = (wait) => -1 / Math.log(after(wait));
+  close(strength(Math.LN2 * DAY), 2);   // half left: a whole step
+  assert.ok(strength(DAY / 10) < 1.4);   // still nearly full
+  assert.ok(strength(30 * DAY) < 1.001);   // forgotten
+});
+
+test('starting over empties the bar, keeps the history and forgets as on the first day', () => {
+  const { clock, core, card } = setup();
+  const id = core.addManual('x');
+  for (let d = 0; d < 3; d++) { core.record(id, 20); clock.t += DAY; }
+  for (const practisedToday of [true, false]) {
+    if (practisedToday) core.record(id, 20);
+    const { total } = card(id);
+    core.restart(id);
+    close(card(id).level, 0);
+    assert.equal(card(id).total, total);
+    core.record(id, 20);
+    clock.t += DAY;
+    close(card(id).level, Math.exp(-1));
+  }
 });

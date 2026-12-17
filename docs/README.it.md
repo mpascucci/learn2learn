@@ -16,7 +16,7 @@
 
 ## Modello di memoria
 
-Ogni barra mostra quanto è fresco il ricordo di un’attività. Sbiadisce secondo la curva dell’oblio. La pratica la ricarica. Dopo il primo giorno di pratica, una barra piena scende al 37% in 24 ore. Ogni altro giorno di pratica rallenta il calo.
+Ogni barra mostra quanto è fresco il ricordo di un’attività. Sbiadisce secondo la curva dell’oblio. La pratica la ricarica. Dopo il primo giorno di pratica, una barra piena scende al 37% in 24 ore. Ogni altro giorno di pratica rallenta il calo: di più quando inizi con la barra mezza vuota, poco se è ancora piena o già vuota. I due segni sulla barra indicano il momento migliore: tra l’uno e l’altro la barra diventa arancione.
 
 [La curva dell’oblio su Wikipedia (in inglese)](https://en.wikipedia.org/wiki/Forgetting_curve)
 
